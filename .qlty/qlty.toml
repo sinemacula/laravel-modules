@@ -57,18 +57,18 @@ extra_packages = ["sinemacula/coding-standards@1.33.1"]
 [[plugin]]
 name = "phpstan"
 package_file = ".qlty/configs/composer.json"
-package_filters = ["phpstan", "larastan", "sinemacula"]
+package_filters = ["phpstan", "larastan", "sinemacula", "composer/composer"]
 
 # phpstan resolves framework symbols by autoloading the package's own
 # dependencies, which a bare checkout does not have, so install them first.
 # COMPOSER_VENDOR_DIR is pinned to the repository's vendor directory because
 # the plugin environment points it at the shared phpstan tool sandbox, where an
 # install would replace the pinned analysis stack. Only extension requirements
-# are ignored so the PHP version constraint still applies. Composer is found by
-# version because qlty names its install directory with a hash that changes
-# when qlty's composer does.
+# are ignored so the PHP version constraint still applies. Composer runs from
+# this plugin's own packages, without plugins, as phpstan/extension-installer
+# would rewrite the sandbox's configuration.
 [plugins.definitions.phpstan.drivers.lint]
-prepare_script = "COMPOSER_VENDOR_DIR=vendor \"$(ls -d ~/.qlty/cache/tools/composer/[0-9]*/composer.phar | sort -V | tail -n 1)\" install --no-scripts --ignore-platform-req='ext-*'"
+prepare_script = "COMPOSER_VENDOR_DIR=vendor ${linter}/vendor/bin/composer install --no-plugins --no-scripts --ignore-platform-req='ext-*'"
 
 # Skip radarlint smell analysis on the benchmark tree. Benchmark subjects that
 # share a body but differ only in their setup/attributes trip duplication rules

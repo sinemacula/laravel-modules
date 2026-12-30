@@ -1,5 +1,6 @@
 {
     "require": {
+        "composer/composer": "^2.9",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
         "larastan/larastan": "^3.9",
         "phpstan/extension-installer": "^1.4",
